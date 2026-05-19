@@ -3,11 +3,11 @@
  * Plugin Name: wp_head() cleaner
  * Plugin URI: https://wordpress.org/plugins/wp-head-cleaner/
  * Description: Remove unused tags from wp_head() output.
- * Version: 2.0.9
+ * Version: 3.0.0
+ * License: GPL2
  * Author: Jonathan Wilsson
  * Author URI: http://jwilsson.com/
  * Text Domain: wp-head-cleaner
- * Domain Path: /languages
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -179,8 +179,17 @@ class WP_Head_Cleaner {
             return;
         }
 
-        register_setting( self::OPTION_GROUP, self::OPTION_NAME );
         add_settings_section( 'default', '', array( $this, 'render_section' ), self::OPTION_SLUG );
+        register_setting( self::OPTION_GROUP, self::OPTION_NAME, array(
+            'type' => 'array',
+            'sanitize_callback' => function ( $input ) {
+                if ( ! is_array( $input ) ) {
+                    return array();
+                }
+
+                return array_map( 'sanitize_text_field', $input );
+            },
+        ) );
 
         foreach ( $this->hooks as $hook ) {
             $action = $hook['action'];
@@ -216,8 +225,6 @@ class WP_Head_Cleaner {
     }
 
     public function init() {
-        load_plugin_textdomain( 'wp-head-cleaner', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-
         $this->options = (array) get_option( self::OPTION_NAME );
         $this->setup_hooks();
 
