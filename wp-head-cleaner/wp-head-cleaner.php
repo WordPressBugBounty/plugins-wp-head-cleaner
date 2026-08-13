@@ -3,7 +3,7 @@
  * Plugin Name: wp_head() cleaner
  * Plugin URI: https://wordpress.org/plugins/wp-head-cleaner/
  * Description: Remove unused tags from wp_head() output.
- * Version: 3.0.0
+ * Version: 3.1.0
  * License: GPL2
  * Author: Jonathan Wilsson
  * Author URI: http://jwilsson.com/
@@ -55,30 +55,6 @@ class WP_Head_Cleaner {
                 'hook' => 'wp_head',
                 'priority' => 10,
                 'args' => 1,
-            ),
-            array(
-                'title' => __( 'Post Relational Links - Start', 'wp-head-cleaner' ),
-                'description' => __( 'Don\'t print relational link for the first post.', 'wp-head-cleaner' ),
-                'action' => 'start_post_rel_link',
-                'hook' => 'wp_head',
-                'priority' => 10,
-                'args' => 1,
-            ),
-            array(
-                'title' => __( 'Post Relational Links - Index', 'wp-head-cleaner' ),
-                'description' => __( 'Don\'t print relational link for the site index.', 'wp-head-cleaner' ),
-                'action' => 'index_rel_link',
-                'hook' => 'wp_head',
-                'priority' => 10,
-                'args' => 1,
-            ),
-            array(
-                'title' => __( 'Post Relational Links - Previous and Next', 'wp-head-cleaner' ),
-                'description' => __( 'Don\'t print relational links for the posts adjacent to the current post.', 'wp-head-cleaner' ),
-                'action' => 'adjacent_posts_rel_link_wp_head',
-                'hook' => 'wp_head',
-                'priority' => 10,
-                'args' => 0,
             ),
             array(
                 'title' => __( 'Post shortlinks', 'wp-head-cleaner' ),
